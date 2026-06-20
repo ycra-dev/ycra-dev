@@ -39,6 +39,10 @@ Building a **multi-tenant, self-service data platform** that auto-provisions per
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
 ![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
 
+### 🔧 Open Source Contributions
+- **[StarRocks #75017](https://github.com/StarRocks/starrocks/pull/75017)** · **[#75019](https://github.com/StarRocks/starrocks/pull/75019)** — Fixed `CREATE DATABASE IF NOT EXISTS` being ignored on Iceberg REST catalogs (exception translation in the FE connector + unit tests; main & 3.5 backport)
+- **[StarRocks K8s Operator #769](https://github.com/StarRocks/starrocks-kubernetes-operator/pull/769)** — Exposed hardcoded controller-runtime manager options (SyncPeriod, MaxConcurrentReconciles, QPS/Burst) as operational flags / Helm values for large-scale tuning
+
 ### 🎤 Talks
 - **Building Domain-Expert Agents** — AICO Seoul (AI Community Conference), Microsoft Korea · Nov 2025
 - **Online Aggregation in Trino** — Trino KR Meetup #2, SKT Enterprise · Sep 2023
