@@ -40,7 +40,7 @@ Building a **multi-tenant, self-service data platform** that auto-provisions per
 ![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
 
 ### 🔧 Open Source Contributions
-- **[StarRocks #75017](https://github.com/StarRocks/starrocks/pull/75017)** · **[#75019](https://github.com/StarRocks/starrocks/pull/75019)** — Fixed `CREATE DATABASE IF NOT EXISTS` being ignored on Iceberg REST catalogs (exception translation in the FE connector + unit tests; main & 3.5 backport)
+- **StarRocks** — Fixed `CREATE DATABASE IF NOT EXISTS` being ignored on Iceberg REST catalogs by translating Iceberg-level exceptions in the FE connector, with unit tests. **Merged into `branch-3.5`** (ships in 3.5.20) · [#75019 (merged)](https://github.com/StarRocks/starrocks/pull/75019); main-branch PR in review · [#75017](https://github.com/StarRocks/starrocks/pull/75017)
 - **[StarRocks K8s Operator #769](https://github.com/StarRocks/starrocks-kubernetes-operator/pull/769)** — Exposed hardcoded controller-runtime manager options (SyncPeriod, MaxConcurrentReconciles, QPS/Burst) as operational flags / Helm values for large-scale tuning
 
 ### 🎤 Talks
