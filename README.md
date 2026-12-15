@@ -14,6 +14,22 @@
 ### 🔭 Currently
 Building a **multi-tenant, self-service data platform** that auto-provisions per-user **Spark / StarRocks** clusters on Kubernetes — operating **thousands of clusters** (hundreds concurrent). Working across the core orchestration service, the K8s operator, the API, observability, and CI/CD.
 
+### ✍️ Writing
+- **[StarRocks Operator는 왜 클러스터가 많아지면 멈추는가](https://ycra-dev.github.io/blog/starrocks-operator-scaling/)** — why the operator hangs at scale, and the tuning options I proposed upstream
+- **[Kubernetes Informer를 쓸 때 주의할 점](https://ycra-dev.github.io/blog/informer-pitfalls/)** — event loss, cache consistency, and resync pitfalls
+- **[Kubernetes Informer는 어떻게 동작하는가](https://ycra-dev.github.io/blog/kubernetes-informer/)** — Reflector, DeltaFIFO, and Indexer internals
+- 📖 **[지능이동 (Intelligence Shift)](https://wikidocs.net/book/22330)** — a book in progress on how AI is reshaping society, serialized on WikiDocs
+
+### 🔧 Open Source Contributions
+**[StarRocks](https://github.com/StarRocks/starrocks)** — Iceberg REST catalog & FE fixes in the Java frontend, all with unit tests:
+- Fixed an **NPE on `ALTER TABLE ... RENAME`** against Iceberg REST catalogs. **Merged into `main`** · [#76498 (merged)](https://github.com/StarRocks/starrocks/pull/76498)
+- Fixed **`CREATE TABLE IF NOT EXISTS`** being ignored on Iceberg REST catalogs. **Merged into `branch-3.5`** · [#76308 (merged)](https://github.com/StarRocks/starrocks/pull/76308); main-branch PR in review · [#76307](https://github.com/StarRocks/starrocks/pull/76307)
+- Fixed **`CREATE DATABASE IF NOT EXISTS`** being ignored on Iceberg REST catalogs by translating Iceberg-level exceptions in the FE connector. **Merged into `branch-3.5`** (shipped in 3.5.20) · [#75019 (merged)](https://github.com/StarRocks/starrocks/pull/75019); main-branch PR in review · [#75017](https://github.com/StarRocks/starrocks/pull/75017)
+- Fixed **Finished Queries CSV export** — proper escaping and full-statement output in the FE web UI · [#76478](https://github.com/StarRocks/starrocks/pull/76478) *(in review)*
+
+**[StarRocks K8s Operator](https://github.com/StarRocks/starrocks-kubernetes-operator)**
+- Exposed hardcoded controller-runtime manager options (SyncPeriod, MaxConcurrentReconciles, QPS/Burst) as operational flags / Helm values for large-scale tuning · [#769](https://github.com/StarRocks/starrocks-kubernetes-operator/pull/769) *(open)* · [write-up](https://ycra-dev.github.io/blog/starrocks-operator-scaling/)
+
 ### 🧩 What I've worked on
 | Area | Highlights |
 | --- | --- |
@@ -38,16 +54,6 @@ Building a **multi-tenant, self-service data platform** that auto-provisions per
 ![ArgoCD](https://img.shields.io/badge/ArgoCD-EF7B4D?style=flat-square&logo=argo&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
 ![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-
-### 🔧 Open Source Contributions
-**[StarRocks](https://github.com/StarRocks/starrocks)** — Iceberg REST catalog & FE fixes in the Java frontend, all with unit tests:
-- Fixed an **NPE on `ALTER TABLE ... RENAME`** against Iceberg REST catalogs. **Merged into `main`** · [#76498 (merged)](https://github.com/StarRocks/starrocks/pull/76498)
-- Fixed **`CREATE TABLE IF NOT EXISTS`** being ignored on Iceberg REST catalogs. **Merged into `branch-3.5`** · [#76308 (merged)](https://github.com/StarRocks/starrocks/pull/76308); main-branch PR in review · [#76307](https://github.com/StarRocks/starrocks/pull/76307)
-- Fixed **`CREATE DATABASE IF NOT EXISTS`** being ignored on Iceberg REST catalogs by translating Iceberg-level exceptions in the FE connector. **Merged into `branch-3.5`** (shipped in 3.5.20) · [#75019 (merged)](https://github.com/StarRocks/starrocks/pull/75019); main-branch PR in review · [#75017](https://github.com/StarRocks/starrocks/pull/75017)
-- Fixed **Finished Queries CSV export** — proper escaping and full-statement output in the FE web UI · [#76478](https://github.com/StarRocks/starrocks/pull/76478) *(in review)*
-
-**[StarRocks K8s Operator](https://github.com/StarRocks/starrocks-kubernetes-operator)**
-- Exposed hardcoded controller-runtime manager options (SyncPeriod, MaxConcurrentReconciles, QPS/Burst) as operational flags / Helm values for large-scale tuning · [#769](https://github.com/StarRocks/starrocks-kubernetes-operator/pull/769) *(in review)*
 
 ### 🎤 Talks
 - **Building Domain-Expert Agents** — AICO Seoul (AI Community Conference), Microsoft Korea · Nov 2025
